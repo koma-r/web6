@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel, Базы данных и работа с данными | Университетский курс</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0b3b2f 0%, #1c5a4a 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Навигационное меню */
+        .navbar {
+            background: rgba(11, 59, 47, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #6fbf4c;
+            padding: 1rem 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 600;
+            border-radius: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        .nav-link:hover {
+            background: rgba(111, 191, 76, 0.3);
+            color: #6fbf4c;
+        }
+
+        .nav-link.active {
+            background: #6fbf4c;
+            color: #0b3b2f;
+        }
+
+        /* Герой */
+        .hero {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #0b3b2f, #1c5a4a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            background: linear-gradient(135deg, #0b3b2f, #1c5a4a);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: bold;
+        }
+
+        /* Карточки инструкции */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card h3 {
+            color: #1c5a4a;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Основная сетка */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        /* Левая колонка */
+        .theory-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            scroll-margin-top: 80px;
+        }
+
+        .topic-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .topic-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 2rem;
+            background: #e8f5e9;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #1c5a4a;
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #0b3b2f, #1c5a4a);
+            color: white;
+        }
+
+        .theory-content {
+            background: #f8faf8;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .theory-content h3 {
+            color: #1c5a4a;
+            margin-bottom: 0.8rem;
+        }
+
+        .theory-content ul, .theory-content ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .theory-content code {
+            background: #e8f0e8;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.3rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .tasks-list {
+            margin-top: 1rem;
+        }
+
+        .task-item {
+            background: #f8faf8;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .task-text {
+            flex: 1;
+        }
+
+        .task-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 1.5rem;
+            font-size: 0.8rem;
+            background: #e0e0e0;
+        }
+
+        .task-status.done {
+            background: #4caf50;
+            color: white;
+        }
+
+        .complete-btn {
+            background: #1c5a4a;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .complete-btn:hover {
+            background: #0b3b2f;
+        }
+
+        .mark-theory-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        /* Правая колонка */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .progress-card, .assistant-card, .quiz-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            scroll-margin-top: 80px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 1rem;
+            height: 10px;
+            margin: 0.8rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #0b3b2f, #1c5a4a);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .chat-area {
+            background: #f8faf8;
+            border-radius: 1rem;
+            padding: 1rem;
+            height: 200px;
+            overflow-y: auto;
+            margin: 0.8rem 0;
+        }
+
+        .chat-message {
+            margin-bottom: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 0.8rem;
+        }
+
+        .chat-user {
+            background: #c8e6d9;
+            text-align: right;
+        }
+
+        .chat-bot {
+            background: #e8f0e8;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input-group input {
+            flex: 1;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 1.5rem;
+            outline: none;
+        }
+
+        .chat-input-group button {
+            background: linear-gradient(135deg, #0b3b2f, #1c5a4a);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Тест */
+        .quiz-question {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8faf8;
+            border-radius: 1rem;
+        }
+
+        .quiz-option {
+            display: block;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: #c8e6d9;
+        }
+
+        .quiz-option.selected {
+            background: #a5d6a5;
+            border-left: 3px solid #1c5a4a;
+        }
+
+        .quiz-result {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .quiz-result.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .quiz-result.fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        button.quiz-check {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #0b3b2f, #1c5a4a);
+            color: white;
+            border: none;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: white;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 800px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                padding: 0.5rem 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+                padding-bottom: 0.5rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигационное меню -->
+    <div class="navbar">
+        <div class="nav-container">
+            <div class="logo">📊 Excel + Базы данных</div>
+            <div class="nav-links">
+                <button class="nav-link active" data-section="home">🏠 Главная</button>
+                <button class="nav-link" data-section="theory">📖 Теория</button>
+                <button class="nav-link" data-section="tasks">✅ Задания</button>
+                <button class="nav-link" data-section="assistant">🤖 Помощник</button>
+                <button class="nav-link" data-section="quiz">📝 Тест</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Герой (Главная) -->
+        <div id="home" class="hero" style="scroll-margin-top: 80px;">
+            <h1>Excel, Базы данных и работа с данными</h1>
+            <p>Электронный образовательный ресурс для студентов. Изучайте продвинутые возможности Excel, основы SQL и методы анализа данных.</p>
+            <div class="stats">
+                <div class="stat-badge">📊 3 темы</div>
+                <div class="stat-badge">✅ 9 заданий</div>
+                <div class="stat-badge">🤖 Умный помощник</div>
+                <div class="stat-badge">📝 Тест знаний</div>
+            </div>
+        </div>
+
+        <!-- Как работать -->
+        <div class="steps">
+            <div class="step-card">
+                <div class="step-emoji">📖</div>
+                <h3>1. Изучи теорию</h3>
+                <p>Продвинутые функции Excel, SQL запросы, нормализация БД</p>
+            </div>
+            <div class="step-card">
+                <div class="step-emoji">💻</div>
+                <h3>2. Выполни задания</h3>
+                <p>Практические задачи с таблицами и запросами</p>
+            </div>
+            <div class="step-card">
+                <div class="step-emoji">🤖</div>
+                <h3>3. Спроси помощника</h3>
+                <p>Задай вопрос по Excel, SQL или базам данных</p>
+            </div>
+            <div class="step-card">
+                <div class="step-emoji">📝</div>
+                <h3>4. Пройди тест</h3>
+                <p>Проверь свои знания</p>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="main-grid">
+            <!-- Левая колонка: теория + задания -->
+            <div>
+                <div id="theory" class="theory-section" style="scroll-margin-top: 80px;">
+                    <div class="topic-buttons" id="topicButtons">
+                        <button class="topic-btn active" data-topic="0">📊 Продвинутый Excel</button>
+                        <button class="topic-btn" data-topic="1">🗄️ Основы SQL</button>
+                        <button class="topic-btn" data-topic="2">🏗️ Проектирование БД</button>
+                    </div>
+                    <div id="theoryContent" class="theory-content"></div>
+                </div>
+
+                <div id="tasks" style="scroll-margin-top: 80px;">
+                    <div id="tasksContainer" class="theory-section"></div>
+                </div>
+            </div>
+
+            <!-- Правая колонка -->
+            <div class="right-panel">
+                <div id="progress" class="progress-card" style="scroll-margin-top: 80px;">
+                    <h3>📊 Прогресс обучения</h3>
+                    <div>📘 Теория изучена: <span id="theoryProgress">0</span>%</div>
+                    <div class="progress-bar"><div class="progress-fill" id="theoryFill"></div></div>
+                    <div>✅ Задания выполнены: <span id="tasksProgress">0</span>%</div>
+                    <div class="progress-bar"><div class="progress-fill" id="tasksFill"></div></div>
+                    <div style="margin-top: 10px; font-weight: bold;">🎯 Общий прогресс: <span id="totalProgress">0</span>%</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 8px;">💾 Прогресс сохраняется автоматически</div>
+                </div>
+
+                <div id="assistant" class="assistant-card" style="scroll-margin-top: 80px;">
+                    <h3>🤖 Умный помощник</h3>
+                    <div class="chat-area" id="chatArea">
+                        <div class="chat-message chat-bot">👋 Привет! Я помогу тебе разобраться в Excel, SQL и базах данных. Спрашивай о функциях, запросах, нормализации и анализе данных!</div>
+                    </div>
+                    <div class="chat-input-group">
+                        <input type="text" id="chatInput" placeholder="Напиши вопрос...">
+                        <button id="sendBtn">➤</button>
+                    </div>
+                </div>
+
+                <div id="quiz" class="quiz-card" style="scroll-margin-top: 80px;">
+                    <h3>📝 Проверь знания</h3>
+                    <div id="quizContainer"></div>
+                    <button class="quiz-check" id="checkQuizBtn">🔍 Проверить ответы</button>
+                    <div id="quizResult" class="quiz-result"></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            🎓 Excel + Базы данных • Анализ данных • SQL • Нормализация
+        </div>
+    </div>
+
+    <script>
+        // Данные курса по Excel и базам данных
+        const topics = [
+            {
+                name: "Продвинутый Excel",
+                theory: `<h3>📊 Продвинутые функции и инструменты Excel</h3>
+<p>Excel — мощный инструмент для анализа данных. Рассмотрим ключевые функции:</p>
+<ul>
+<li><strong>ВПР (VLOOKUP)</strong> — вертикальный поиск значения в таблице. Синтаксис: <code>=ВПР(искомое; таблица; номер_столбца; [0])</code></li>
+<li><strong>ИНДЕКС+ПОИСКПОЗ (INDEX+MATCH)</strong> — более гибкая альтернатива ВПР</li>
+<li><strong>Сводные таблицы (Pivot Tables)</strong> — инструмент для агрегации и анализа больших массивов данных</li>
+<li><strong>Условное форматирование</strong> — автоматическое выделение ячеек по правилам</li>
+<li><strong>Power Query</strong> — инструмент для импорта и преобразования данных</li>
+</ul>
+<p>📌 <strong>Важно:</strong> ВПР ищет только в первом столбце таблицы. Для сложных условий используйте ИНДЕКС+ПОИСКПОЗ.</p>`,
+                tasks: [
+                    "Напиши формулу ВПР для поиска цены товара по его коду в таблице A1:C100",
+                    "Для чего нужны сводные таблицы? Приведи пример использования",
+                    "Чем ИНДЕКС+ПОИСКПОЗ лучше, чем ВПР?"
+                ]
+            },
+            {
+                name: "Основы SQL",
+                theory: `<h3>🗄️ Структурированный язык запросов SQL</h3>
+<p>SQL — язык для работы с реляционными базами данных.</p>
+<ul>
+<li><strong>SELECT</strong> — выборка данных: <code>SELECT column1, column2 FROM table WHERE condition;</code></li>
+<li><strong>JOIN</strong> — объединение таблиц: <code>INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN</code></li>
+<li><strong>GROUP BY</strong> — группировка данных с агрегатными функциями (COUNT, SUM, AVG)</li>
+<li><strong>Подзапросы (subqueries)</strong> — запрос внутри другого запроса</li>
+<li><strong>Индексы</strong> — ускоряют выполнение SELECT, но замедляют INSERT/UPDATE</li>
+</ul>
+<p>💡 <strong>Пример:</strong> <code>SELECT department, AVG(salary) FROM employees GROUP BY department;</code> — средняя зарплата по отделам.</p>`,
+                tasks: [
+                    "Напиши SQL-запрос для выборки всех сотрудников из отдела 'IT'",
+                    "В чем разница между INNER JOIN и LEFT JOIN?",
+                    "Что такое подзапрос? Приведи пример"
+                ]
+            },
+            {
+                name: "Проектирование БД",
+                theory: `<h3>🏗️ Нормализация и проектирование баз данных</h3>
+<p>Правильное проектирование БД — основа производительности.</p>
+<ul>
+<li><strong>1НФ (Первая нормальная форма)</strong> — все атрибуты атомарны, нет повторяющихся групп</li>
+<li><strong>2НФ (Вторая нормальная форма)</strong> — 1НФ + все неключевые атрибуты зависят от полного первичного ключа</li>
+<li><strong>3НФ (Третья нормальная форма)</strong> — 2НФ + отсутствие транзитивных зависимостей</li>
+<li><strong>Первичный ключ (PRIMARY KEY)</strong> — уникальный идентификатор записи</li>
+<li><strong>Внешний ключ (FOREIGN KEY)</strong> — связь между таблицами, обеспечивает целостность данных</li>
+</ul>
+<p>📌 <strong>Запомни:</strong> Денормализация иногда применяется для ускорения чтения данных (например, в хранилищах данных).</p>`,
+                tasks: [
+                    "Что такое первичный ключ? Приведи пример",
+                    "Объясни разницу между 1НФ, 2НФ и 3НФ",
+                    "Для чего нужен внешний ключ?"
+                ]
+            }
+        ];
+
+        // Состояние
+        let currentTopic = 0;
+        let theoryRead = [false, false, false];
+        let tasksDone = [[false, false, false], [false, false, false], [false, false, false]];
+
+        function loadData() {
+            const savedTheory = localStorage.getItem('excel_sql_theoryRead');
+            const savedTasks = localStorage.getItem('excel_sql_tasksDone');
+            if (savedTheory) theoryRead = JSON.parse(savedTheory);
+            if (savedTasks) tasksDone = JSON.parse(savedTasks);
+        }
+
+        function saveData() {
+            localStorage.setItem('excel_sql_theoryRead', JSON.stringify(theoryRead));
+            localStorage.setItem('excel_sql_tasksDone', JSON.stringify(tasksDone));
+        }
+
+        function updateProgress() {
+            const theoryPercent = (theoryRead.filter(v => v === true).length / 3) * 100;
+            let totalTasks = 0, doneTasks = 0;
+            for (let i = 0; i < 3; i++) {
+                totalTasks += tasksDone[i].length;
+                doneTasks += tasksDone[i].filter(v => v === true).length;
+            }
+            const tasksPercent = totalTasks === 0 ? 0 : (doneTasks / totalTasks) * 100;
+            const totalPercent = (theoryPercent + tasksPercent) / 2;
+
+            document.getElementById('theoryProgress').innerText = Math.round(theoryPercent);
+            document.getElementById('tasksProgress').innerText = Math.round(tasksPercent);
+            document.getElementById('totalProgress').innerText = Math.round(totalPercent);
+            document.getElementById('theoryFill').style.width = theoryPercent + '%';
+            document.getElementById('tasksFill').style.width = tasksPercent + '%';
+        }
+
+        function renderTopic() {
+            const topic = topics[currentTopic];
+            const theoryDiv = document.getElementById('theoryContent');
+            theoryDiv.innerHTML = topic.theory;
+            
+            if (!theoryRead[currentTopic]) {
+                const markBtn = document.createElement('button');
+                markBtn.className = 'mark-theory-btn';
+                markBtn.innerText = '✅ Отметить теорию прочитанной';
+                markBtn.onclick = () => {
+                    theoryRead[currentTopic] = true;
+                    saveData();
+                    renderTopic();
+                    updateProgress();
+                };
+                theoryDiv.appendChild(markBtn);
+            } else {
+                const doneBadge = document.createElement('p');
+                doneBadge.style.color = '#4caf50';
+                doneBadge.style.marginTop = '10px';
+                doneBadge.innerHTML = '✔️ Теория изучена';
+                theoryDiv.appendChild(doneBadge);
+            }
+
+            const tasksContainer = document.getElementById('tasksContainer');
+            tasksContainer.innerHTML = '<h3 style="margin-bottom: 1rem;">📝 Практические задания</h3>';
+            tasksContainer.classList.add('theory-section');
+            
+            topic.tasks.forEach((task, idx) => {
+                const taskDiv = document.createElement('div');
+                taskDiv.className = 'task-item';
+                taskDiv.innerHTML = `
+                    <div class="task-text">
+                        <strong>Задание ${idx + 1}:</strong> ${task}
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span class="task-status ${tasksDone[currentTopic][idx] ? 'done' : ''}">
+                            ${tasksDone[currentTopic][idx] ? '✓ Выполнено' : '○ Не выполнено'}
+                        </span>
+                `;
+                if (!tasksDone[currentTopic][idx]) {
+                    const btn = document.createElement('button');
+                    btn.className = 'complete-btn';
+                    btn.innerText = 'Выполнить';
+                    btn.onclick = () => {
+                        tasksDone[currentTopic][idx] = true;
+                        saveData();
+                        renderTopic();
+                        updateProgress();
+                    };
+                    taskDiv.querySelector('div').appendChild(btn);
+                }
+                tasksContainer.appendChild(taskDiv);
+            });
+        }
+
+        function switchTopic(index) {
+            currentTopic = index;
+            document.querySelectorAll('.topic-btn').forEach((btn, i) => {
+                if (i == index) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            renderTopic();
+        }
+
+        // Чат-помощник
+        function initChat() {
+            const chatArea = document.getElementById('chatArea');
+            const input = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+
+            function addMessage(text, isUser) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `chat-message ${isUser ? 'chat-user' : 'chat-bot'}`;
+                msgDiv.innerHTML = isUser ? `👤 ${text}` : `🤖 ${text}`;
+                chatArea.appendChild(msgDiv);
+                chatArea.scrollTop = chatArea.scrollHeight;
+            }
+
+            function getBotAnswer(question) {
+                const q = question.toLowerCase();
+                if (q.includes('впр') || q.includes('vlookup')) 
+                    return 'ВПР (VLOOKUP) ищет значение в первом столбце таблицы и возвращает значение из указанного столбца. Формула: =ВПР(искомое; диапазон; номер_столбца; 0). Ноль означает точное совпадение.';
+                if (q.includes('сводн') || q.includes('pivot')) 
+                    return 'Сводные таблицы позволяют быстро агрегировать данные: подсчитывать суммы, средние, количество. Используются для анализа больших массивов данных.';
+                if (q.includes('sql') || q.includes('select')) 
+                    return 'SELECT — основной оператор SQL. Пример: SELECT name, salary FROM employees WHERE department = "IT" ORDER BY salary DESC;';
+                if (q.includes('join')) 
+                    return 'INNER JOIN возвращает только совпадающие записи из обеих таблиц. LEFT JOIN возвращает все записи из левой таблицы и совпадающие из правой.';
+                if (q.includes('нормализ') || q.includes('нф')) 
+                    return 'Нормализация — процесс устранения избыточности данных. 1НФ: атомарность. 2НФ: зависимость от полного ключа. 3НФ: нет транзитивных зависимостей.';
+                return 'Отличный вопрос! Изучи теорию в левой части сайта. Могу подробнее рассказать про функции Excel, SQL-запросы или нормализацию баз данных.';
+            }
+
+            sendBtn.onclick = () => {
+                const msg = input.value.trim();
+                if (!msg) return;
+                addMessage(msg, true);
+                setTimeout(() => {
+                    addMessage(getBotAnswer(msg), false);
+                }, 300);
+                input.value = '';
+            };
+
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendBtn.click();
+            });
+        }
+
+        // Тест
+        const quizQuestions = [
+            { question: "Какая функция Excel используется для вертикального поиска?", options: ["ГОРИЗОНТАЛЬНЫЙ ПОИСК", "ВПР", "СУММЕСЛИ", "ИНДЕКС"], correct: 1 },
+            { question: "Что делает оператор INNER JOIN в SQL?", options: ["Объединяет все строки из обеих таблиц", "Возвращает только совпадающие строки", "Возвращает все строки из левой таблицы", "Удаляет дубликаты"], correct: 1 },
+            { question: "Что означает 3НФ (третья нормальная форма)?", options: ["Атомарность данных", "Зависимость от полного ключа", "Отсутствие транзитивных зависимостей", "Все вышеперечисленное"], correct: 2 },
+            { question: "Какой оператор SQL используется для группировки данных?", options: ["ORDER BY", "GROUP BY", "HAVING", "WHERE"], correct: 1 },
+            { question: "Для чего нужен внешний ключ (FOREIGN KEY)?", options: ["Для ускорения запросов", "Для связи таблиц и целостности данных", "Для создания индекса", "Для удаления данных"], correct: 1 },
+            { question: "Что такое сводная таблица в Excel?", options: ["Таблица для печати", "Инструмент для агрегации и анализа данных", "Формула для расчетов", "График"], correct: 1 }
+        ];
+
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            quizQuestions.forEach((q, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'quiz-question';
+                qDiv.innerHTML = `<strong>${idx + 1}. ${q.question}</strong>`;
+                q.options.forEach((opt, optIdx) => {
+                    const optDiv = document.createElement('div');
+                    optDiv.className = `quiz-option ${userAnswers[idx] === optIdx ? 'selected' : ''}`;
+                    optDiv.innerText = `${String.fromCharCode(65 + optIdx)}. ${opt}`;
+                    optDiv.onclick = () => {
+                        userAnswers[idx] = optIdx;
+                        renderQuiz();
+                        localStorage.setItem('excel_sql_quizAnswers', JSON.stringify(userAnswers));
+                    };
+                    qDiv.appendChild(optDiv);
+                });
+                container.appendChild(qDiv);
+            });
+        }
+
+        function checkQuiz() {
+            let correct = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) correct++;
+            });
+            const resultDiv = document.getElementById('quizResult');
+            if (correct === quizQuestions.length) {
+                resultDiv.className = 'quiz-result success';
+                resultDiv.innerHTML = `🎉 Отлично! ${correct} из ${quizQuestions.length} правильных! Ты отлично усвоил материал!`;
+            } else {
+                resultDiv.className = 'quiz-result fail';
+                resultDiv.innerHTML = `📚 ${correct} из ${quizQuestions.length} правильных. Рекомендую повторить теорию и попробовать снова!`;
+            }
+        }
+
+        // Навигация
+        function initNavigation() {
+            const sections = ['home', 'theory', 'tasks', 'assistant', 'quiz'];
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            function scrollToSection(sectionId) {
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    const offset = 80;
+                    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
+                }
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const section = link.dataset.section;
+                    scrollToSection(section);
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollPos = window.scrollY + 100;
+                sections.forEach(section => {
+                    const element = document.getElementById(section);
+                    if (element) {
+                        const offsetTop = element.offsetTop;
+                        const offsetBottom = offsetTop + element.offsetHeight;
+                        if (scrollPos >= offsetTop && scrollPos < offsetBottom) {
+                            current = section;
+                        }
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.section === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Инициализация
+        loadData();
+        renderTopic();
+        updateProgress();
+        initChat();
+        initNavigation();
+        
+        const savedQuiz = localStorage.getItem('excel_sql_quizAnswers');
+        if (savedQuiz) userAnswers = JSON.parse(savedQuiz);
+        renderQuiz();
+
+        document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+            btn.onclick = () => switchTopic(idx);
+        });
+        document.getElementById('checkQuizBtn').onclick = checkQuiz;
+    </script>
+</body>
+</html>
